@@ -18,25 +18,28 @@ const socials = [
 ];
 
 export async function Footer() {
-  "use cache";
   return (
-    <footer className="border-t border-border bg-muted/40">
+    <footer className="border-t border-border bg-[#D2C6E6] ">
+      {/* <footer className="border-t border-border bg-muted/40 "></footer> */}
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-6">
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-2.5">
               <span className="flex size-9 items-center justify-center rounded-xl bg-white shadow-xs ring-1 ring-border">
                 <Image
-                  src="/logo.png"
+                  src="/logo1.png"
                   alt="StudioSpace logo"
                   width={26}
                   height={26}
-                  className="size-6.5 object-contain"
+                  className="size-6.5 object-contain "
                 />
               </span>
-              <span className="text-lg font-heading font-semibold tracking-tight">
-                Studio<span className="text-violet-600">Space</span>
-              </span>
+              {/* <span className="text-lg font-heading font-bold tracking-tight text-gradient-to-r from-[#C58AF2] via-[#A66BD2] to-[#603A8A]">
+                Studio Space
+              </span> */}
+              <h1 className="text-2xl bg-gradient-to-r from-[#D2B5F2] via-[#A66BD2] to-[#714EAA] bg-clip-text text-transparent font-bold">
+                StudioSpace
+              </h1>
             </Link>
             <p className="mt-4 max-w-xs text-sm text-muted-foreground">
               Book photo studios, podcast rooms, film sets and galleries by the

@@ -19,8 +19,10 @@ export function SectionHeading({
     <div
       className={cn(
         "flex flex-col gap-3",
-        align === "center" ? "items-center text-center" : "items-start text-left",
-        className
+        align === "center"
+          ? "items-center text-center"
+          : "items-start text-left",
+        className,
       )}
     >
       <span className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-medium tracking-widest text-violet-700 uppercase">
