@@ -1,9 +1,11 @@
 "use client";
 import React from "react";
 import { useState } from "react";
-import { PackageCheck, Trash2 } from "lucide-react";
-// import type { FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { Loader2, Trash2 } from "lucide-react";
+import toast from "react-hot-toast";
 import { SiAndroidstudio } from "react-icons/si";
+import { useSession } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -39,32 +41,60 @@ const initialForm = {
 };
 
 export default function AddStudioPage() {
+  const router = useRouter();
+  const { data: session } = useSession();
+  const user = session?.user;
   const [form, setForm] = useState(initialForm);
+  const [submitting, setSubmitting] = useState(false);
 
   const update = (field: keyof typeof form, value: string) =>
     setForm((current) => ({ ...current, [field]: value }));
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-console.log("form Data :", form);
+    setSubmitting(true);
 
+    try {
+      const res = await fetch("http://localhost:8000/add-studio", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...form,
+          userName: user?.name ?? form.userName,
+          email: user?.email ?? form.email,
+          ownerEmail: user?.email ?? form.email,
+        }),
+      });
 
-    const res = await fetch("http://localhost:8000/add-studio", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(form),
-    });
+      if (!res.ok) {
+        throw new Error(`Failed to add studio: ${res.status}`);
+      }
 
-    const data = await res.json();
-    
-    console.log("Data :", data);
+      const saved = (await res.json()) as {
+        acknowledged?: boolean;
+        insertedId?: string;
+      };
+
+      if (saved.acknowledged === false || !saved.insertedId) {
+        throw new Error("The studio was not saved to MongoDB.");
+      }
+
+      toast.success("Studio added successfully!");
+      setForm(initialForm);
+      router.push("/my-listings");
+      router.refresh();
+    } catch (err) {
+      console.error("Add studio error:", err);
+      toast.error("Could not add the studio. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <main className="min-h-screen bg-background px-6 py-12">
-      <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-2xl">
         <h1 className="text-4xl font-light tracking-tight text-foreground md:text-5xl text-center">
           Add New Studio
         </h1>
@@ -78,25 +108,11 @@ console.log("form Data :", form);
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="flex items-center py-5 gap-2">
                 <Label htmlFor="userName">User Name :</Label>
-                <Label htmlFor="userName">Test </Label>
-                {/* <Input
-                  id="userName"
-                  value={form.userName}
-                  onChange={(event) => update("userName", event.target.value)}
-                  readOnly
-                  min="0"
-                /> */}
+                <Label htmlFor="userName">{user?.name ?? "Guest"}</Label>
               </div>
               <div className="flex items-center py-5 gap-2">
                 <Label htmlFor="email">Email :</Label>
-                <Label htmlFor="email">Email</Label>
-                {/* <Input
-                  id="email"
-                  value={form.email}
-                  onChange={(event) => update("email", event.target.value)}
-                  readOnly
-                  min="0"
-                /> */}
+                <Label htmlFor="email">{user?.email ?? "Not signed in"}</Label>
               </div>
             </div>
 
@@ -221,6 +237,7 @@ console.log("form Data :", form);
             <Button
               type="button"
               variant="outline"
+              onClick={() => setForm(initialForm)}
               className="border-destructive/30 bg-background text-destructive hover:bg-destructive/5 hover:text-destructive"
             >
               <Trash2 />
@@ -228,14 +245,23 @@ console.log("form Data :", form);
             </Button>
             <Button
               type="submit"
+              disabled={submitting}
               className="bg-[#00A8E8] text-white hover:bg-[#0095d1]"
             >
-              <SiAndroidstudio />
-              Add Studio
+              {submitting ? (
+                <>
+                  <Loader2 aria-hidden className="animate-spin" />
+                  Adding...
+                </>
+              ) : (
+                <>
+                  <SiAndroidstudio />
+                  Add Studio
+                </>
+              )}
             </Button>
           </div>
         </form>
-      </div>
-    </main>
+    </div>
   );
 }

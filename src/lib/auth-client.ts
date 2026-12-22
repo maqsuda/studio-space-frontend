@@ -1,16 +1,10 @@
 import { createAuthClient } from "better-auth/react";
 
 /**
- * Browser side auth client. Talks to `/api/auth/*` on the same origin,
- * so the session cookie is shared automatically.
+ * Runs in the browser against the same origin, so requests go to
+ * `/api/auth/*` and cookies are set on the current host.
  */
 export const authClient = createAuthClient();
 
-export type SessionUser = {
-  id: string;
-  name: string;
-  email: string;
-  image?: string | null;
-  emailVerified?: boolean;
-  createdAt?: Date | string;
-};
+export const { signIn, signUp, signOut, useSession, updateUser } =
+  authClient;

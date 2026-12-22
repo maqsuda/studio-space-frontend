@@ -63,12 +63,12 @@ export function Banner() {
             <p className="mt-0.5 text-xs text-white/70">{field.placeholder}</p>
           </div>
         ))}
-        <button
-          type="button"
-          className="bg-[#00A8E8] px-12 text-sm font-semibold text-white transition-colors hover:bg-[#0095d1]"
+        <Link
+          href="/studios"
+          className="flex items-center bg-[#00A8E8] px-12 text-sm font-semibold text-white transition-colors hover:bg-[#0095d1]"
         >
           Search
-        </button>
+        </Link>
       </div>
     </section>
   );

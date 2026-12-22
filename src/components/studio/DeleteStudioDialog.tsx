@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Trash2 } from "lucide-react";
+import { Loader2, Trash2 } from "lucide-react";
+import toast from "react-hot-toast";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -19,7 +20,15 @@ import type { IStudio } from "@/lib/types/studio";
 
 const API_URL = "http://localhost:8000";
 
-export function DeleteStudioDialog({ studio }: { studio: IStudio }) {
+export function DeleteStudioDialog({
+  studio,
+  redirectTo = "/studios",
+  onDeleted,
+}: {
+  studio: IStudio;
+  redirectTo?: string | null;
+  onDeleted?: (id: string) => void;
+}) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -50,11 +59,20 @@ export function DeleteStudioDialog({ studio }: { studio: IStudio }) {
         throw new Error(`Failed to delete studio: ${res.status}`);
       }
 
+      toast.success("Studio deleted successfully.");
       setOpen(false);
-      router.push("/studios");
+      onDeleted?.(studio._id);
+
+      if (redirectTo === null) {
+        router.refresh();
+      } else {
+        router.push(redirectTo);
+      }
     } catch (err) {
       console.error("Studio delete error:", err);
-      setError("Could not delete this studio. Please try again.");
+      const message = "Could not delete this studio. Please try again.";
+      setError(message);
+      toast.error(message);
     } finally {
       setDeleting(false);
     }
@@ -91,7 +109,14 @@ export function DeleteStudioDialog({ studio }: { studio: IStudio }) {
             disabled={deleting}
             className="bg-[#A66BD2] text-white hover:bg-[#714EAA]"
           >
-            {deleting ? "Deleting..." : "Delete studio"}
+            {deleting ? (
+              <>
+                <Loader2 aria-hidden className="animate-spin" />
+                Deleting...
+              </>
+            ) : (
+              "Delete studio"
+            )}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

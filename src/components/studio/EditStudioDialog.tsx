@@ -3,7 +3,8 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Pencil } from "lucide-react";
+import { Loader2, Pencil } from "lucide-react";
+import toast from "react-hot-toast";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -47,7 +48,15 @@ function toForm(studio: IStudio): StudioForm {
   };
 }
 
-export function EditStudioDialog({ studio }: { studio: IStudio }) {
+export function EditStudioDialog({
+  studio,
+  label = "Edit",
+  onUpdated,
+}: {
+  studio: IStudio;
+  label?: string;
+  onUpdated?: (studio: IStudio) => void;
+}) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<StudioForm>(() => toForm(studio));
@@ -88,11 +97,15 @@ export function EditStudioDialog({ studio }: { studio: IStudio }) {
         throw new Error(`Failed to update studio: ${res.status}`);
       }
 
+      onUpdated?.({ ...studio, ...form });
+      toast.success("Studio updated successfully.");
       setOpen(false);
       router.refresh();
     } catch (err) {
       console.error("Studio update error:", err);
-      setError("Could not save your changes. Please try again.");
+      const message = "Could not save your changes. Please try again.";
+      setError(message);
+      toast.error(message);
     } finally {
       setSaving(false);
     }
@@ -102,7 +115,7 @@ export function EditStudioDialog({ studio }: { studio: IStudio }) {
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger render={<Button variant="outline" />}>
         <Pencil aria-hidden />
-        Edit
+        {label}
       </DialogTrigger>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
@@ -235,7 +248,14 @@ export function EditStudioDialog({ studio }: { studio: IStudio }) {
               disabled={saving}
               className="bg-[#A66BD2] text-white hover:bg-[#714EAA]"
             >
-              {saving ? "Saving..." : "Save changes"}
+              {saving ? (
+                <>
+                  <Loader2 aria-hidden className="animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                "Save changes"
+              )}
             </Button>
           </DialogFooter>
         </form>

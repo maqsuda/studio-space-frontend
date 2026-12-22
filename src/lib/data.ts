@@ -36,7 +36,7 @@ export const accountMenuItems: AccountMenuItem[] = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { label: "Add New Studio", href: "/dashboard/studios/new", icon: PlusCircle },
   { label: "My Studio Listings", href: "/dashboard/studios", icon: Building2 },
-  { label: "My Bookings", href: "/dashboard/bookings", icon: CalendarCheck },
+  { label: "My Bookings", href: "/my-bookings", icon: CalendarCheck },
 ];
 
 /**

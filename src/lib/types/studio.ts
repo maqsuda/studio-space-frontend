@@ -11,4 +11,6 @@ export interface IStudio {
   detailedOverview: string;
   userName: string;
   email: string;
+  ownerEmail?: string;
+  images?: string[];
 }

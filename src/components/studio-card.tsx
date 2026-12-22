@@ -158,7 +158,7 @@ export default function StudioCard({ studio }: StudioCardProps) {
           href={`/studios/${studio._id}`}
           className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-sky-600 transition-colors hover:text-sky-700"
         >
-          Book Now
+          Book Workspace Now
           <ArrowUpRight className="size-4" />
         </Link>
       </div>
