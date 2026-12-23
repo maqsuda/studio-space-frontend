@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { cn } from "cn";
 import toast from "react-hot-toast";
 import {
@@ -58,11 +58,28 @@ function isAccountLinkActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+const LOGOUT_SUCCESS_KEY = "studios:logout-success";
+
 export function Navbar() {
   const pathname = usePathname();
-  const router = useRouter();
   const { data: session, isPending } = useSession();
   const [signingOut, setSigningOut] = useState(false);
+
+  useEffect(() => {
+    let showLogoutToast = false;
+
+    try {
+      showLogoutToast =
+        window.sessionStorage.getItem(LOGOUT_SUCCESS_KEY) === "1";
+      window.sessionStorage.removeItem(LOGOUT_SUCCESS_KEY);
+    } catch {
+      // Ignore storage access errors.
+    }
+
+    if (showLogoutToast) {
+      toast.success("Logged out successfully.");
+    }
+  }, []);
 
   const user = session?.user ?? null;
   const accountActive =
@@ -82,16 +99,21 @@ export function Navbar() {
 
       if (error) {
         toast.error(error.message ?? "Could not log you out. Please try again.");
+        setSigningOut(false);
         return;
       }
 
-      toast.success("Logged out successfully.");
-      router.push("/");
-      router.refresh();
+      // A full navigation resets better-auth's in-memory session state and
+      // avoids racing AuthGuard's redirect on protected pages.
+      try {
+        window.sessionStorage.setItem(LOGOUT_SUCCESS_KEY, "1");
+      } catch {
+        // Logout still succeeds if storage is unavailable.
+      }
+      window.location.replace("/");
     } catch (err) {
       console.error("Logout error:", err);
       toast.error("Could not log you out. Please try again.");
-    } finally {
       setSigningOut(false);
     }
   };

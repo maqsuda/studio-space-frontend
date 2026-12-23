@@ -22,6 +22,7 @@ import { useSession } from "@/lib/auth-client";
 import { formatBookingDate } from "@/lib/booking";
 import type { BookingStatus, IBooking } from "@/lib/types/booking";
 import { formatMoney, resolveImageSrc } from "@/lib/utils";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
 const API_URL = "http://localhost:8000";
 
@@ -89,11 +90,15 @@ export function MyBookings() {
 
     async function loadBookings() {
       try {
+        const token = await getTokenFromClient();
         const res = await fetch(
           `${API_URL}/bookings?email=${encodeURIComponent(userEmail)}`,
           {
             cache: "no-store",
             signal: controller.signal,
+            headers: {
+              authorization: `Bearer ${token}`,
+            },
           },
         );
 

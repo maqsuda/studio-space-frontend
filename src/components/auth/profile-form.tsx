@@ -156,22 +156,61 @@ function ProfileEditor({ user }: { user: ProfileUser }) {
       return;
     }
 
+    const nameChanged = trimmedName !== user.name;
+    const imageChanged = (image ?? null) !== (user.image ?? null);
+
+    if (!nameChanged && !imageChanged) {
+      return;
+    }
+
     setSaving(true);
     setError(null);
 
     try {
-      const { error: updateError } = await updateUser({
-        name: trimmedName,
-        image: image ?? null,
-      });
+      let nextImage = image;
 
-      if (updateError) {
-        const message =
-          updateError.message ??
-          "Could not update your profile. Please try again.";
-        setError(message);
-        toast.error(message);
-        return;
+      if (imageChanged) {
+        const response = await fetch("/api/profile/avatar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ image: image ?? null }),
+        });
+        const payload = (await response.json().catch(() => null)) as
+          | { image?: string | null; error?: string }
+          | null;
+
+        if (!response.ok) {
+          const message =
+            payload?.error ??
+            "Could not update your profile photo. Please try again.";
+          setError(message);
+          toast.error(message);
+          return;
+        }
+
+        nextImage = payload?.image ?? null;
+        setImage(nextImage);
+      }
+
+      if (nameChanged) {
+        const { error: updateError } = await updateUser({
+          name: trimmedName,
+        });
+
+        if (updateError) {
+          const message =
+            updateError.message ??
+            "Could not update your profile. Please try again.";
+          setError(message);
+          toast.error(message);
+          try {
+            await refetch();
+          } catch {
+            // Ignore refresh errors after a failed update.
+          }
+          router.refresh();
+          return;
+        }
       }
 
       setName(trimmedName);
@@ -183,6 +222,12 @@ function ProfileEditor({ user }: { user: ProfileUser }) {
       const message = "Could not reach the server. Please try again.";
       setError(message);
       toast.error(message);
+      try {
+        await refetch();
+      } catch {
+        // Ignore refresh errors after a failed update.
+      }
+      router.refresh();
     } finally {
       setSaving(false);
     }

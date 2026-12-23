@@ -31,6 +31,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useSession } from "@/lib/auth-client";
 import type { IStudio } from "@/lib/types/studio";
 import { formatMoney, toAmount } from "@/lib/utils";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
 const API_URL = "http://localhost:8000";
 const hourOptions = [1, 2, 3, 4, 6, 8];
@@ -93,7 +94,8 @@ function BookingForm({
     }
 
     if (!name.trim() || !email.trim()) {
-      const message = "Please add your name and email so the host can reach you.";
+      const message =
+        "Please add your name and email so the host can reach you.";
       setError(message);
       toast.error(message);
       return;
@@ -102,9 +104,13 @@ function BookingForm({
     setSubmitting(true);
 
     try {
+      const token = await getTokenFromClient();
       const res = await fetch(`${API_URL}/bookings`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          authorization: `Bearer ${token}`,
+        },
         body: JSON.stringify({
           studioId: studio._id,
           userEmail: user.email,
@@ -365,10 +371,7 @@ export function BookingModal({
                 Checking your account before opening the booking form.
               </DialogDescription>
             </DialogHeader>
-            <BrandedLoading
-              label="Checking your session..."
-              className="py-8"
-            />
+            <BrandedLoading label="Checking your session..." className="py-8" />
           </>
         ) : !user ? (
           <>

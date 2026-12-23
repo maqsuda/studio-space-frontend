@@ -29,6 +29,7 @@ import {
   studioRating,
   toAmount,
 } from "@/lib/utils";
+import { getTokenFromServer } from "@/lib/getTokenFromServer";
 
 const GALLERY_PLACEHOLDERS = [
   "/images/banner-1.jpg",
@@ -43,27 +44,56 @@ const DEFAULT_AMENITIES = [
   "Flexible setup time",
 ];
 
+function toStudio(data: unknown): IStudio | null {
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return null;
+  }
+
+  if (!("title" in data) || !("hourlyRate" in data)) {
+    return null;
+  }
+
+  return data as IStudio;
+}
+
 async function getStudio(id: string): Promise<IStudio | null> {
   try {
+    const token = await getTokenFromServer();
+
     const res = await fetch(`http://localhost:8000/studio/${id}`, {
+      cache: "no-store",
+      headers: token ? { authorization: `Bearer ${token}` } : undefined,
+    });
+
+    if (res.ok) {
+      return toStudio(await res.json());
+    }
+
+    // The detail endpoint requires a token, but `/studios/[id]` is a public
+    // page. Fall back to the public list for guests or expired tokens.
+    const listRes = await fetch("http://localhost:8000/studios", {
       cache: "no-store",
     });
 
-    if (!res.ok) {
+    if (!listRes.ok) {
       return null;
     }
 
-    const data: unknown = await res.json();
+    const list: unknown = await listRes.json();
 
-    if (!data || typeof data !== "object" || Array.isArray(data)) {
+    if (!Array.isArray(list)) {
       return null;
     }
 
-    if (!("title" in data) || !("hourlyRate" in data)) {
-      return null;
-    }
+    const match = list.find(
+      (item) =>
+        item !== null &&
+        typeof item === "object" &&
+        "_id" in item &&
+        String((item as { _id: unknown })._id) === id,
+    );
 
-    return data as IStudio;
+    return toStudio(match);
   } catch (error) {
     unstable_rethrow(error);
     console.error("Studio details fetching error:", error);
@@ -80,7 +110,10 @@ function buildGallery(studio: IStudio): string[] {
     ...(Array.isArray(studio.images) ? studio.images : []),
     studio.imageUrl,
   ]
-    .filter((value): value is string => typeof value === "string" && value.trim() !== "")
+    .filter(
+      (value): value is string =>
+        typeof value === "string" && value.trim() !== "",
+    )
     .map((value) => resolveImageSrc(value));
 
   const slides = Array.from(new Set(ownImages));
@@ -118,6 +151,7 @@ export default async function StudioDetailsPage(
   props: PageProps<"/studios/[id]">,
 ) {
   const { id } = await props.params;
+
   const studio = await getStudio(id);
 
   if (!studio) {
@@ -128,9 +162,7 @@ export default async function StudioDetailsPage(
   const gallery = buildGallery(studio);
   const listedAmenities = parseAmenities(studio.amenitiesList);
   const usingDefaultAmenities = listedAmenities.length === 0;
-  const amenities = usingDefaultAmenities
-    ? DEFAULT_AMENITIES
-    : listedAmenities;
+  const amenities = usingDefaultAmenities ? DEFAULT_AMENITIES : listedAmenities;
 
   const hostName = studio.userName?.trim() || "StudioSpace host";
   const hostEmail = studio.email?.trim() || "";
@@ -311,10 +343,7 @@ export default async function StudioDetailsPage(
                     className="flex items-center gap-2.5 rounded-lg border border-border/70 bg-muted/40 px-3 py-2.5 text-sm text-foreground"
                   >
                     <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#A66BD2]/10">
-                      <Check
-                        aria-hidden
-                        className="size-3.5 text-[#A66BD2]"
-                      />
+                      <Check aria-hidden className="size-3.5 text-[#A66BD2]" />
                     </span>
                     {amenity}
                   </li>
@@ -383,7 +412,10 @@ export default async function StudioDetailsPage(
 
               <ul className="mt-5 grid gap-3 border-t border-[#A66BD2]/15 pt-4 text-sm text-muted-foreground sm:grid-cols-3">
                 <li className="flex items-center gap-2">
-                  <Clock aria-hidden className="size-4 shrink-0 text-[#A66BD2]" />
+                  <Clock
+                    aria-hidden
+                    className="size-4 shrink-0 text-[#A66BD2]"
+                  />
                   Usually responds within an hour
                 </li>
                 <li className="flex items-center gap-2">

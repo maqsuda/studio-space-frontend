@@ -19,6 +19,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { IStudio } from "@/lib/types/studio";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
 const API_URL = "http://localhost:8000";
 
@@ -85,10 +86,13 @@ export function EditStudioDialog({
     setError(null);
 
     try {
+      const token = await getTokenFromClient();
+
       const res = await fetch(`${API_URL}/studio/${studio._id}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
+          authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(form),
       });

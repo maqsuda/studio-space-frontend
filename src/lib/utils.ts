@@ -14,6 +14,8 @@ const FALLBACK_IMAGE = "/images/banner-1.jpg";
  * into public paths (`/images/banner-1.jpg`) and fall back to a placeholder
  * for anything else unusable.
  */
+const LOCAL_IMAGE_PATH = /\.(?:avif|bmp|gif|jpe?g|png|svg|webp)$/i;
+
 export function resolveImageSrc(
   value: string | null | undefined,
   fallback: string = FALLBACK_IMAGE,
@@ -24,8 +26,8 @@ export function resolveImageSrc(
     return fallback;
   }
 
-  // Already a public path, data URL or blob URL.
-  if (/^(\/|data:|blob:)/i.test(src)) {
+  // Already a data URL or blob URL.
+  if (/^(data:|blob:)/i.test(src)) {
     return src;
   }
 
@@ -34,17 +36,27 @@ export function resolveImageSrc(
     return src;
   }
 
-  // Local absolute path inside the project's public folder.
-  const normalised = src.replace(/^file:\/\//i, "").replace(/\\/g, "/");
-  const publicIndex = normalised.toLowerCase().lastIndexOf("/public/");
+  let publicPath: string | null = null;
 
-  if (publicIndex !== -1) {
-    return normalised.slice(publicIndex + "/public".length);
+  // Already a public path.
+  if (/^\//.test(src)) {
+    publicPath = src;
+  } else {
+    // Local absolute path inside the project's public folder.
+    const normalised = src.replace(/^file:\/\//i, "").replace(/\\/g, "/");
+    const publicIndex = normalised.toLowerCase().lastIndexOf("/public/");
+
+    if (publicIndex !== -1) {
+      publicPath = normalised.slice(publicIndex + "/public".length);
+    } else if (!/^[a-z]+:/i.test(normalised)) {
+      // Relative path (e.g. "images/banner-1.jpg").
+      publicPath = `/${normalised.replace(/^\.?\//, "")}`;
+    }
   }
 
-  // Relative path (e.g. "images/banner-1.jpg").
-  if (!/^[a-z]+:/i.test(normalised)) {
-    return `/${normalised.replace(/^\.?\//, "")}`;
+  if (publicPath) {
+    const pathOnly = publicPath.split(/[?#]/, 1)[0];
+    return LOCAL_IMAGE_PATH.test(pathOnly) ? publicPath : fallback;
   }
 
   return fallback;

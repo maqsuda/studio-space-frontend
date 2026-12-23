@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import type { IStudio } from "@/lib/types/studio";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
 const API_URL = "http://localhost:8000";
 
@@ -51,8 +52,12 @@ export function DeleteStudioDialog({
     setError(null);
 
     try {
+      const token = await getTokenFromClient();
       const res = await fetch(`${API_URL}/studio/${studio._id}`, {
         method: "DELETE",
+        headers: {
+          authorization: `Bearer ${token}`,
+        },
       });
 
       if (!res.ok) {

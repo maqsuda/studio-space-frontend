@@ -18,6 +18,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { useSession } from "@/lib/auth-client";
 import type { IStudio } from "@/lib/types/studio";
 import { formatMoney, resolveImageSrc } from "@/lib/utils";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
 const API_URL = "http://localhost:8000";
 
@@ -32,9 +33,13 @@ export function MyListings() {
 
     async function loadStudios() {
       try {
+        const token = await getTokenFromClient();
         const res = await fetch(`${API_URL}/studios`, {
           cache: "no-store",
           signal: controller.signal,
+          headers: {
+            authorization: `Bearer ${token}`,
+          },
         });
 
         if (!res.ok) {
@@ -130,10 +135,7 @@ export function MyListings() {
       </div>
 
       {loading ? (
-        <BrandedLoading
-          label="Loading your listings..."
-          className="py-16"
-        />
+        <BrandedLoading label="Loading your listings..." className="py-16" />
       ) : error ? (
         <EmptyState
           className="mt-8"
