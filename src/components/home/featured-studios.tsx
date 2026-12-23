@@ -7,9 +7,12 @@ import type { IStudio } from "@/lib/types/studio";
 
 async function getFeaturedStudios(): Promise<IStudio[]> {
   try {
-    const res = await fetch("http://localhost:8000/studios", {
-      cache: "no-store",
-    });
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_SERVER_URL}/featured-studios`,
+      {
+        cache: "no-store",
+      },
+    );
 
     if (!res.ok) {
       throw new Error(`Failed to fetch studios: ${res.status}`);
@@ -46,7 +49,7 @@ export async function FeaturedStudios() {
         />
         <Link
           href="/studios"
-          className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-violet-700 transition-colors hover:text-violet-800"
+          className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-[#714EAA] transition-colors hover:text-[#A66BD2]"
         >
           View all spaces
           <ArrowRight aria-hidden className="size-4" />

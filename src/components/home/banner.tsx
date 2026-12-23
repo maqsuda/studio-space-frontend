@@ -2,13 +2,6 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
-const searchFields = [
-  { label: "Location", placeholder: "Address, City Or Zip" },
-  { label: "Date/Duration", placeholder: "Anytime/3 Days" },
-  { label: "Budget", placeholder: "$0-$3000" },
-  { label: "People", placeholder: "5-10" },
-];
-
 export function Banner() {
   return (
     <section className="relative min-h-[calc(100vh-4rem)] w-full overflow-hidden">
@@ -53,23 +46,6 @@ export function Banner() {
       </div>
 
       {/* Search bar */}
-      <div className="absolute inset-x-0 bottom-0 z-10 flex w-full">
-        {searchFields.map((field) => (
-          <div
-            key={field.label}
-            className="flex-1 border-r border-white/20 bg-black/40 px-6 py-3.5 backdrop-blur-sm"
-          >
-            <p className="text-sm font-semibold text-white">{field.label}</p>
-            <p className="mt-0.5 text-xs text-white/70">{field.placeholder}</p>
-          </div>
-        ))}
-        <Link
-          href="/studios"
-          className="flex items-center bg-[#00A8E8] px-12 text-sm font-semibold text-white transition-colors hover:bg-[#0095d1]"
-        >
-          Search
-        </Link>
-      </div>
     </section>
   );
 }

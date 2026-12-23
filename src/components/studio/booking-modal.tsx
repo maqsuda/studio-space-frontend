@@ -33,7 +33,7 @@ import type { IStudio } from "@/lib/types/studio";
 import { formatMoney, toAmount } from "@/lib/utils";
 import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
-const API_URL = "http://localhost:8000";
+const API_URL = `${process.env.NEXT_PUBLIC_SERVER_URL}`;
 const hourOptions = [1, 2, 3, 4, 6, 8];
 
 const fieldClassName =

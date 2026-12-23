@@ -18,7 +18,7 @@ import { Button } from "@/components/ui/button";
 import { formatBookingDate } from "@/lib/booking";
 import type { IBooking } from "@/lib/types/booking";
 
-const API_URL = "http://localhost:8000";
+const API_URL = `${process.env.NEXT_PUBLIC_SERVER_URL}`;
 
 export function CancelBookingDialog({
   booking,

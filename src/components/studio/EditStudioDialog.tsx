@@ -21,7 +21,7 @@ import { Textarea } from "@/components/ui/textarea";
 import type { IStudio } from "@/lib/types/studio";
 import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
-const API_URL = "http://localhost:8000";
+const API_URL = `${process.env.NEXT_PUBLIC_SERVER_URL}`;
 
 type StudioForm = {
   title: string;

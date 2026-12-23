@@ -24,7 +24,7 @@ import type { BookingStatus, IBooking } from "@/lib/types/booking";
 import { formatMoney, resolveImageSrc } from "@/lib/utils";
 import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
-const API_URL = "http://localhost:8000";
+const API_URL = `${process.env.NEXT_PUBLIC_SERVER_URL}`;
 
 const STATUS_STYLES: Record<
   string,

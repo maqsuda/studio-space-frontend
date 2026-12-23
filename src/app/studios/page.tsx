@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 async function getStudios(): Promise<IStudio[]> {
   try {
-    const res = await fetch("http://localhost:8000/studios", {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/studios`, {
       cache: "no-store",
     });
 
@@ -79,8 +79,7 @@ const AllStudioPage = async (props: PageProps<"/studios">) => {
             </h1>
 
             <p className="mt-3 text-sm text-muted-foreground">
-              Find the perfect space for your next shoot, recording or
-              workshop.
+              Find the perfect space for your next shoot, recording or workshop.
             </p>
           </div>
 

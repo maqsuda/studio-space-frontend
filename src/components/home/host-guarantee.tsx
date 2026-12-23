@@ -25,7 +25,7 @@ function PerkList({ items, tone }: { items: string[]; tone: "light" | "dark" }) 
             className={
               tone === "dark"
                 ? "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-white/20"
-                : "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-violet-100"
+                : "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#A66BD2]/15"
             }
           >
             <Check
@@ -33,11 +33,11 @@ function PerkList({ items, tone }: { items: string[]; tone: "light" | "dark" }) 
               className={
                 tone === "dark"
                   ? "size-3 text-white"
-                  : "size-3 text-violet-600"
+                  : "size-3 text-[#A66BD2]"
               }
             />
           </span>
-          <span className={tone === "dark" ? "text-violet-50" : "text-foreground"}>
+          <span className={tone === "dark" ? "text-white/90" : "text-foreground"}>
             {item}
           </span>
         </li>
@@ -59,7 +59,7 @@ export function HostGuarantee() {
       />
 
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
-        <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-violet-600 via-violet-700 to-indigo-700 p-8 text-white sm:p-10">
+        <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-[#A66BD2] via-[#714EAA] to-[#5C318C] p-8 text-white sm:p-10">
           <div
             aria-hidden
             className="absolute -top-20 -right-16 size-56 rounded-full bg-white/15 blur-2xl"
@@ -71,7 +71,7 @@ export function HostGuarantee() {
             <h3 className="mt-5 font-heading text-2xl font-semibold">
               Host guarantee
             </h3>
-            <p className="mt-2 max-w-md text-sm text-violet-100 sm:text-base">
+            <p className="mt-2 max-w-md text-sm text-white/85 sm:text-base">
               Open your doors with confidence. Every reservation on StudioSpace
               includes protection, so a careless guest never costs you your
               space.
@@ -92,10 +92,10 @@ export function HostGuarantee() {
         <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-8 sm:p-10">
           <div
             aria-hidden
-            className="absolute -bottom-20 -left-16 size-56 rounded-full bg-violet-100 blur-2xl"
+            className="absolute -bottom-20 -left-16 size-56 rounded-full bg-[#D2B5F2]/50 blur-2xl"
           />
           <div className="relative">
-            <span className="flex size-12 items-center justify-center rounded-2xl bg-violet-50 text-violet-600">
+            <span className="flex size-12 items-center justify-center rounded-2xl bg-[#A66BD2]/10 text-[#A66BD2]">
               <Headphones aria-hidden className="size-6" />
             </span>
             <h3 className="mt-5 font-heading text-2xl font-semibold">
@@ -110,7 +110,7 @@ export function HostGuarantee() {
 
             <Link
               href="/how-it-works"
-              className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-violet-700 underline-offset-4 hover:underline"
+              className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-[#714EAA] underline-offset-4 hover:underline"
             >
               See what support includes
               <ArrowRight aria-hidden className="size-4" />

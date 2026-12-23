@@ -25,8 +25,8 @@ export function SectionHeading({
         className,
       )}
     >
-      <span className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-medium tracking-widest text-violet-700 uppercase">
-        <span className="size-1.5 rounded-full bg-violet-500" aria-hidden />
+      <span className="inline-flex items-center gap-2 rounded-full border border-[#D2B5F2] bg-[#A66BD2]/10 px-3 py-1 text-xs font-medium tracking-widest text-[#714EAA] uppercase">
+        <span className="size-1.5 rounded-full bg-[#A66BD2]" aria-hidden />
         {eyebrow}
       </span>
       <h2 className="max-w-3xl text-3xl font-heading font-semibold tracking-tight text-balance sm:text-4xl">

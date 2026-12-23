@@ -60,7 +60,7 @@ async function getStudio(id: string): Promise<IStudio | null> {
   try {
     const token = await getTokenFromServer();
 
-    const res = await fetch(`http://localhost:8000/studio/${id}`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/studio/${id}`, {
       cache: "no-store",
       headers: token ? { authorization: `Bearer ${token}` } : undefined,
     });
@@ -71,7 +71,7 @@ async function getStudio(id: string): Promise<IStudio | null> {
 
     // The detail endpoint requires a token, but `/studios/[id]` is a public
     // page. Fall back to the public list for guests or expired tokens.
-    const listRes = await fetch("http://localhost:8000/studios", {
+    const listRes = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/studios`, {
       cache: "no-store",
     });
 

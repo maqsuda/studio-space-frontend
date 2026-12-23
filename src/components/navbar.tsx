@@ -286,29 +286,24 @@ export function Navbar() {
               <Link
                 href="/login"
                 aria-current={loginActive ? "page" : undefined}
-                className={buttonVariants({
-                  variant: "ghost",
-                  size: "lg",
-                  className: cn(
-                    "rounded-lg text-foreground hover:bg-[#A66BD2]/10 hover:text-[#714EAA]",
-                    loginActive &&
-                      "bg-[#A66BD2]/10 font-semibold text-[#714EAA]",
-                  ),
-                })}
+                className={cn(
+                  buttonVariants({ variant: "ghost", size: "lg" }),
+                  "rounded-lg text-foreground hover:bg-[#A66BD2]/10 hover:text-[#714EAA]",
+                  loginActive &&
+                    "bg-[#A66BD2]/10 font-semibold text-[#714EAA]",
+                )}
               >
                 Login
               </Link>
               <Link
                 href="/register"
                 aria-current={registerActive ? "page" : undefined}
-                className={buttonVariants({
-                  size: "lg",
-                  className: cn(
-                    "rounded-lg bg-[#A66BD2] text-white hover:bg-[#714EAA]",
-                    registerActive &&
-                      "ring-2 ring-[#A66BD2]/40 ring-offset-2",
-                  ),
-                })}
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "rounded-lg bg-[#A66BD2] text-white hover:bg-[#714EAA]",
+                  registerActive &&
+                    "ring-2 ring-[#A66BD2]/40 ring-offset-2",
+                )}
               >
                 Register
               </Link>

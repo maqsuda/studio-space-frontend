@@ -7,6 +7,7 @@ import {
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
+import { cn } from "cn";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -58,7 +59,7 @@ export function HowBookingWorks() {
       <div className="relative mt-12">
         <span
           aria-hidden
-          className="absolute top-7 right-7 left-7 hidden h-px bg-linear-to-r from-violet-300 via-border to-violet-300 md:block"
+          className="absolute top-7 right-7 left-7 hidden h-px bg-linear-to-r from-[#D2B5F2] via-border to-[#D2B5F2] md:block"
         />
         <ol className="grid gap-10 md:grid-cols-4 md:gap-6">
           {steps.map((step, index) => {
@@ -68,9 +69,9 @@ export function HowBookingWorks() {
                 key={step.title}
                 className="relative flex flex-col items-center text-center"
               >
-                <span className="relative z-10 flex size-14 items-center justify-center rounded-2xl border border-violet-100 bg-background text-violet-600 shadow-sm">
+                <span className="relative z-10 flex size-14 items-center justify-center rounded-2xl border border-[#D2B5F2] bg-background text-[#A66BD2] shadow-sm">
                   <Icon aria-hidden className="size-6" />
-                  <span className="absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-full bg-violet-600 text-[11px] font-semibold text-white">
+                  <span className="absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-full bg-[#A66BD2] text-[11px] font-semibold text-white">
                     {index + 1}
                   </span>
                 </span>
@@ -89,11 +90,10 @@ export function HowBookingWorks() {
       <div className="mt-12 flex flex-col items-center gap-4">
         <Link
           href="/explore"
-          className={buttonVariants({
-            size: "lg",
-            className:
-              "h-11 bg-violet-600 px-6 text-white shadow-lg shadow-violet-600/25 hover:bg-violet-700",
-          })}
+          className={cn(
+            buttonVariants({ size: "lg" }),
+            "h-11 bg-[#A66BD2] px-6 text-white shadow-lg shadow-[#A66BD2]/25 hover:bg-[#714EAA]",
+          )}
         >
           Start exploring
           <ArrowRight aria-hidden />

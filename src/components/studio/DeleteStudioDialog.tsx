@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import type { IStudio } from "@/lib/types/studio";
 import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
-const API_URL = "http://localhost:8000";
+const API_URL = `${process.env.NEXT_PUBLIC_SERVER_URL}`;
 
 export function DeleteStudioDialog({
   studio,

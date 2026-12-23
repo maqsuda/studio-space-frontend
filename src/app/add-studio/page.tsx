@@ -58,19 +58,22 @@ export default function AddStudioPage() {
     try {
       const token = await getTokenFromClient();
 
-      const res = await fetch("http://localhost:8000/add-studio", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          authorization: `Bearer ${token}`,
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_SERVER_URL}/add-studio`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            ...form,
+            userName: user?.name ?? form.userName,
+            email: user?.email ?? form.email,
+            ownerEmail: user?.email ?? form.email,
+          }),
         },
-        body: JSON.stringify({
-          ...form,
-          userName: user?.name ?? form.userName,
-          email: user?.email ?? form.email,
-          ownerEmail: user?.email ?? form.email,
-        }),
-      });
+      );
 
       if (!res.ok) {
         throw new Error(`Failed to add studio: ${res.status}`);
